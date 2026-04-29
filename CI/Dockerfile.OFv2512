@@ -1,0 +1,23 @@
+FROM opencfd/openfoam-dev:2512
+
+CMD [ "/bin/sh" ]
+
+# Set foamDotFile for OpenFOAM v2512
+ENV foamDotFile=/usr/lib/openfoam/openfoam2512/etc/bashrc
+
+# Add the library src to our build env
+RUN mkdir -p /home/gitlab/build/
+WORKDIR /home/gitlab/build
+
+
+# Bundle lib source
+COPY . .
+
+# Update git submodules
+RUN git submodule init && git submodule update
+
+# First compile the code
+RUN . $foamDotFile && ./Allwclean && ./Allwmake -f -j
+
+# Run all unit tests
+RUN . $foamDotFile && cd tests && ./runTest

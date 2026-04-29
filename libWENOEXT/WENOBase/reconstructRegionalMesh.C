@@ -505,12 +505,15 @@ void Foam::reconstructRegionalMesh::fileHandlerControl::setUncollated()
     else
         oldFileHandlerType = "uncollated";
 
-    // For the generation of the partial mesh the uncollated file opteration 
+    // For the generation of the partial mesh the uncollated file operation
     // has to be used, as otherwise the MPI gets stuck calling an allGather()
-    fileOperation::fileHandlerPtr_ = fileOperation::New("uncollated",false);
-    #if (OF_FORK_VERSION >= 2006 )
+    #ifdef FOAM_NEW_FILEHANDLER_API
+        fileOperation::fileHandler(fileOperation::New("uncollated"));
+    #elif (OF_FORK_VERSION >= 2006)
+        fileOperation::fileHandlerPtr_ = fileOperation::New("uncollated",false);
         fileOperation::fileHandler(std::move(fileOperation::fileHandlerPtr_));
     #else
+        fileOperation::fileHandlerPtr_ = fileOperation::New("uncollated",false);
         fileHandler(fileOperation::fileHandlerPtr_);
     #endif
 }
@@ -519,10 +522,13 @@ void Foam::reconstructRegionalMesh::fileHandlerControl::setUncollated()
 void Foam::reconstructRegionalMesh::fileHandlerControl::reset()
 {
     // Reset file handler to default
-    fileOperation::fileHandlerPtr_ = fileOperation::New(oldFileHandlerType,false);
-    #if (OF_FORK_VERSION >= 2006 )
+    #ifdef FOAM_NEW_FILEHANDLER_API
+        fileOperation::fileHandler(fileOperation::New(oldFileHandlerType));
+    #elif (OF_FORK_VERSION >= 2006)
+        fileOperation::fileHandlerPtr_ = fileOperation::New(oldFileHandlerType,false);
         fileOperation::fileHandler(std::move(fileOperation::fileHandlerPtr_));
     #else
+        fileOperation::fileHandlerPtr_ = fileOperation::New(oldFileHandlerType,false);
         fileHandler(fileOperation::fileHandlerPtr_);
     #endif
 }

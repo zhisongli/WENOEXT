@@ -84,9 +84,15 @@ Foam::WENOCoeff<Type>::WENOCoeff
         );
 
 
-        p_ = WENODict.lookupOrAddDefault<scalar>("p", 4.0);
-        dm_ = WENODict.lookupOrAddDefault<scalar>("dm", 1000.0);
-        epsilon_ = WENODict.lookupOrAddDefault<scalar>("epsilon",1E-40);
+        #ifdef FOAM_DICTIONARY_GET_OR_ADD
+            p_ = WENODict.getOrAdd<scalar>("p", 4.0);
+            dm_ = WENODict.getOrAdd<scalar>("dm", 1000.0);
+            epsilon_ = WENODict.getOrAdd<scalar>("epsilon",1E-40);
+        #else
+            p_ = WENODict.lookupOrAddDefault<scalar>("p", 4.0);
+            dm_ = WENODict.lookupOrAddDefault<scalar>("dm", 1000.0);
+            epsilon_ = WENODict.lookupOrAddDefault<scalar>("epsilon",1E-40);
+        #endif
         
         // Add pol order for printing 
         WENODict.add<label>("polOrder",polOrder_);

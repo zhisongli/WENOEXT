@@ -80,6 +80,16 @@ Contributors/Copyright:
     #define FOAM_NEW_COUPLED_PATCHES
 #endif
 
+// In OF ESI v2006+, dictionary::getOrAdd() replaced lookupOrAddDefault()
+#if (defined(OF_FORK_ESI) && OF_FORK_VERSION >= 2006)
+    #define FOAM_DICTIONARY_GET_OR_ADD
+#endif
+
+// In OF ESI v2512+, fileOperation::New() no longer accepts a verbose bool
+// and fileHandlerPtr_ is managed via fileHandler() exclusively
+#if (defined(OF_FORK_ESI) && OF_FORK_VERSION >= 2512)
+    #define FOAM_NEW_FILEHANDLER_API
+#endif
 
 
 #endif
